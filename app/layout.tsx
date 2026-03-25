@@ -9,6 +9,17 @@ export const metadata: Metadata = {
     title: "SnapOG — Beautiful OG Images. Zero Design Work.",
     description: "Generate stunning social media preview images with a single URL.",
     type: "website",
+    images: [{
+      url: "https://snapog-one.vercel.app/api/og?title=SnapOG&subtitle=Beautiful+OG+Images.+Zero+Design+Work.&template=product&accent=6366f1&fontSize=xl",
+      width: 1200,
+      height: 630,
+    }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SnapOG — Beautiful OG Images. Zero Design Work.",
+    description: "Generate stunning social media preview images with a single URL.",
+    images: ["https://snapog-one.vercel.app/api/og?title=SnapOG&subtitle=Beautiful+OG+Images.+Zero+Design+Work.&template=product&accent=6366f1&fontSize=xl"],
   },
 };
 
