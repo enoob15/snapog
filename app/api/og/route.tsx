@@ -3,20 +3,24 @@ import { NextRequest } from "next/server";
 
 export const runtime = "edge";
 
+// Font URLs (TTF format — required by Satori/og)
+const INTER_BOLD_URL =
+  "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuDyYMZg.ttf";
+const INTER_REGULAR_URL =
+  "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf";
+
 // Cache fonts at module level
 let interBold: ArrayBuffer | null = null;
 let interRegular: ArrayBuffer | null = null;
 
 async function loadFonts() {
   if (!interBold) {
-    interBold = await fetch(
-      "https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYAZ9hiA.woff2"
-    ).then((r) => r.arrayBuffer());
+    const res = await fetch(INTER_BOLD_URL);
+    interBold = await res.arrayBuffer();
   }
   if (!interRegular) {
-    interRegular = await fetch(
-      "https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hiA.woff2"
-    ).then((r) => r.arrayBuffer());
+    const res = await fetch(INTER_REGULAR_URL);
+    interRegular = await res.arrayBuffer();
   }
   return { interBold, interRegular };
 }
